@@ -1,0 +1,35 @@
+1. Total_Customers = 
+COUNT(telco_churn_unclean[customerID])
+
+2. Churned_Customers = 
+CALCULATE(
+    COUNT(telco_churn_unclean[customerID]),
+    telco_churn_unclean[Churn] = "Yes"
+)
+3. Churn_Rate % = 
+DIVIDE(
+    [Churned_Customers],
+    [Total_Customers]
+)
+
+4. Avg Monthly Charges (Retained) = 
+CALCULATE(
+    AVERAGE('telco_churn_unclean'[MonthlyCharges]),
+    'telco_churn_unclean'[Churn] = "No"
+)
+
+5. Avg Monthly Charges = AVERAGE(telco_churn_unclean[MonthlyCharges])
+
+6. Avg Monthly Charges(Churned) = CALCULATE(AVERAGE(telco_churn_unclean[MonthlyCharges]),telco_churn_unclean[Churn]="Yes")
+
+7. Retained Customers = 
+CALCULATE(
+    COUNTROWS(telco_churn_unclean),
+    telco_churn_unclean[Churn] = "No"
+)
+
+8. Customers Type = IF(telco_churn_unclean[tenure]<=6, "New Customers", "Existing Customers" )
+
+9. Risk Type = IF(telco_churn_unclean[Contract] = "Month-To-Month" && telco_churn_unclean[tenure]<=6, "High Risk", "Normal")
+
+10. Tenure Band = IF(telco_churn_unclean[tenure]<=6, "0-6 Months", IF(telco_churn_unclean[tenure]<=12, "0-12 Months", "12+ months") )
